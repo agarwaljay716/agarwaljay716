@@ -1,0 +1,17 @@
+name: Update Profile Stats
+
+on:
+  schedule:
+    - cron: '0 0 1,21 * *'   # runs on the 1st and 21st of each month (~20-day gap)
+  workflow_dispatch:          # lets you trigger it manually too
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: vn7n24fzkq/github-profile-summary-cards@release
+        with:
+          user: agarwaljay716
+          theme: github_dark
